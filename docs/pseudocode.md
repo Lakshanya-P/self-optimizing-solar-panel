@@ -32,12 +32,15 @@ FUNCTION Main
 END FUNCTION
 
 FUNCTION CheckTime
-    IF clock is not set OR it has been 6 hours since last sync THEN
-        Connect to WiFi
-        Get the exact time from an internet time server
-        Set the board's clock
+    Read the time from the RTC
+    IF RTC lost power OR 24 hours since last WiFi sync THEN
+        TRY to connect to WiFi (give up after 10 seconds)
+            Get the exact time from an internet time server
+            Set the RTC to that time
+            Save LastSync
         Turn WiFi off
     END IF
+    Set the board's clock from the RTC
 END FUNCTION
 
 FUNCTION FindSun
@@ -63,11 +66,9 @@ FUNCTION IsTooCloudy
 END FUNCTION
 
 FUNCTION AimAtSun(SunHeight, SunDirection)
-    Compare how far east/west the sun is to how high it is
-    Adjust for the roof pitch
-    SET Angle TO the tilt that faces the sun most directly
-        // negative = tilted east (morning), positive = tilted west (afternoon)
-    RETURN Angle
+    SET Pan TO SunDirection relative to the direction the roof faces
+    SET Tilt TO SunHeight adjusted for the roof pitch
+    RETURN (Pan, Tilt)
 END FUNCTION
 
 // TODO: Backtrack, KeepInLimits, MovePanel, GoToSleep
