@@ -1,5 +1,5 @@
-# code.py — CircuitPython runs this file every time the board wakes.
-# Mirrors FUNCTION Main from docs/pseudocode.md.
+# code.py: CircuitPython runs this file every time the board wakes.
+# FUNCTION Main from docs/pseudocode.md.
 
 import config
 from state import load_state, save_state
@@ -12,24 +12,36 @@ from power import go_to_sleep
 
 
 def main():
-    state = load_state()  # last panel angle, tracking on/off
+    state = load_state()
+    sleep_minutes = config.SLEEP_MINUTES
 
-    check_time(state)
-
-    sun_height, sun_direction = find_sun()
-
-    if sun_height < 0:
-        target = flat_angle()
-    elif is_too_cloudy(state):
+    if not check_time(state):
+        print("Clock not set, parking flat")
         target = flat_angle()
     else:
-        target = aim_at_sun(sun_height, sun_direction)
-        target = backtrack(target, sun_height)
-        target = keep_in_limits(target)
+        sun_height, sun_direction = find_sun()
+        print("Sun height {:.1f}, direction {:.1f}".format(sun_height, sun_direction))
+
+        if sun_height <= 0:
+            target = flat_angle()
+            sleep_minutes = config.NIGHT_SLEEP_MINUTES
+        elif is_too_cloudy(state):
+            target = flat_angle()
+        else:
+            aim = aim_at_sun(sun_height, sun_direction)
+            if aim is None:              # sun is behind the roof
+                target = flat_angle()
+            else:
+                target = keep_in_limits(backtrack(aim))
 
     move_panel(target, state)
     save_state(state)
+    go_to_sleep(sleep_minutes)
+
+
+try:
+    main()
+except Exception as e:
+    # Never stay awake after an error; that would drain the battery
+    print("Error:", e)
     go_to_sleep(config.SLEEP_MINUTES)
-
-
-main()
