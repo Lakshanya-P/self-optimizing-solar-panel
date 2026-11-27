@@ -25,8 +25,8 @@ TIME_SOURCE = "both"    # RTC keeps time, Wifi corrects when available
 TIME_SYNC_HOURS = 24     
 
 # ---------- Cloud lockout (INA219 panel power, in watts) ----------
-STOP_LEVEL_W = 0.0      # TODO: stop tracking below this
-START_LEVEL_W = 0.0     # TODO: resume above this (must be higher than STOP_LEVEL_W)
+STOP_LEVEL_W = 0.15     # TODO: stop tracking below this
+START_LEVEL_W = 0.30    # TODO: resume above this (must be higher than STOP_LEVEL_W)
 LIGHT_SAMPLES = 5       # readings to average
 
 # ---------- Backtracking ----------
