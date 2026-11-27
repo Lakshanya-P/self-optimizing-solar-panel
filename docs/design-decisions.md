@@ -17,6 +17,6 @@ Why the project is built the way it is, and what's original vs. borrowed.
 | Decision | Options | Chose | Why |
 |---|---|---|---|
 | Light sensing | LDR vs. INA219 | | |
-| Time source | DS3231 RTC vs. WiFi NTP | | |
-| Tracking axes | Single vs. dual | | |
+| Time source | DS3231 RTC vs. WiFi NTP | Both | RTC keeps time, and the Wifi corrects when available|
+| Tracking axes | Single vs. dual | Dual | Fits with Pantilt component, allows for more accuracy|
 | Electronics door | Sliding vs. hinged | Hinged | Easier access, less binding after printing |
