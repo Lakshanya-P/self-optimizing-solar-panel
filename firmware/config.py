@@ -15,8 +15,8 @@ TRACKING_MODE = "dual"  # TODO: "single" (east-west tilt only) or "dual" (pan + 
 SLEEP_MINUTES = 15      # how long to deep-sleep between moves
 
 # ---------- Time source ----------
-TIME_SOURCE = "rtc"     # TODO: "rtc" (DS3231) or "wifi" (NTP sync)
-TIME_SYNC_HOURS = 6     # WiFi only: resync after this many hours
+TIME_SOURCE = "both"    # RTC keeps time, Wifi corrects when available
+TIME_SYNC_HOURS = 24     
 
 # ---------- Cloud lockout (INA219 panel power, in watts) ----------
 STOP_LEVEL_W = 0.0      # TODO: stop tracking below this
