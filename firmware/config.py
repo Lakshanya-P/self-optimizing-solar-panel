@@ -10,9 +10,17 @@ UTC_OFFSET = -6      # hours from UTC (Central Standard Time = -6)
 ROOF_PITCH_DEG = 0.0    # TODO: roof slope in degrees
 ROOF_FACING_DEG = 180.0 # TODO: compass direction the roof faces (180 = south)
 
+# ---------- Timing ----------
+NIGHT_SLEEP_MINUTES = 60
+WIFI_TIMEOUT_S = 10
+
 # ---------- Tracking ----------
 TRACKING_MODE = "dual"  # TODO: "single" (east-west tilt only) or "dual" (pan + tilt)
 SLEEP_MINUTES = 15      # how long to deep-sleep between moves
+PAN_CENTER = 90
+PAN_DIRECTION = 1
+TILT_FLAT = 75
+TILT_DIRECTION = 1
 
 # ---------- Time source ----------
 TIME_SOURCE = "both"    # RTC keeps time, Wifi corrects when available
@@ -38,6 +46,14 @@ FLAT_PAN, FLAT_TILT = 90, 0  # TODO: confirm what "flat" means on your mount
 PAN_SERVO_PIN = "D5"
 TILT_SERVO_PIN = "D6"
 SERVO_POWER_PIN = "D9"  # TPS22917 enable
+
+# ---------- Servos ----------
+SERVO_MIN_PULSE = 500
+SERVO_MAX_PULSE = 2400
+
+MOVE_DEADBAND_DEG = 2
+STEP_DEG = 2
+STEP_DELAY_S = 0.02
 
 # ---------- Secrets ----------
 # WiFi name/password go in settings.toml on the board, NOT in this file.
