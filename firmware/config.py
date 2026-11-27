@@ -4,7 +4,6 @@
 # ---------- Location ----------
 LATITUDE = 0.0       # TODO: degrees, north is positive
 LONGITUDE = 0.0      # TODO: degrees, east is positive (US is negative)
-UTC_OFFSET = -6      # hours from UTC (Central Standard Time = -6)
 
 # ---------- Roof ----------
 ROOF_PITCH_DEG = 0.0    # TODO: roof slope in degrees
@@ -15,7 +14,6 @@ NIGHT_SLEEP_MINUTES = 60
 WIFI_TIMEOUT_S = 10
 
 # ---------- Tracking ----------
-TRACKING_MODE = "dual"  # TODO: "single" (east-west tilt only) or "dual" (pan + tilt)
 SLEEP_MINUTES = 15      # how long to deep-sleep between moves
 PAN_CENTER = 90
 PAN_DIRECTION = 1
@@ -32,14 +30,12 @@ START_LEVEL_W = 0.0     # TODO: resume above this (must be higher than STOP_LEVE
 LIGHT_SAMPLES = 5       # readings to average
 
 # ---------- Backtracking ----------
-BACKTRACK_BELOW_DEG = 0.0  # TODO: sun height where backtracking starts
 PANEL_WIDTH_M = 0.0        # TODO: for shading math
 ROW_SPACING_M = 0.0        # TODO: distance to neighboring panel
 
 # ---------- Servo limits (degrees) ----------
 PAN_MIN, PAN_MAX = 0, 180
 TILT_MIN, TILT_MAX = 0, 150
-FLAT_PAN, FLAT_TILT = 90, 0  # TODO: confirm what "flat" means on your mount
 
 # ---------- Pins ----------
 # TODO: match these to your final schematic
