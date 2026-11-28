@@ -1,9 +1,9 @@
 # Tests
 
-Logic tests you can run on your PC (regular Python, no board needed).
-Feed fake sun angles and sensor readings into the functions in `firmware/`
-and check that every branch of the flowchart behaves correctly.
+`test_logic.py` checks the tracker's logic on a regular PC, no board needed.
+It covers the sun math, roof-pitch aiming, backtracking, servo limits, the
+cloudy-day hysteresis, and saving state across sleep.
 
-Run with:
+From the repo folder, run:
 
-    python -m pytest tests
+    python -m unittest discover tests
