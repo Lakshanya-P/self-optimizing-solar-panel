@@ -1,22 +1,35 @@
-### Printing
+# CAD
 
-Print these from `cad/` in PLA:
+Enclosure design (Prototype 2.5), modeled in Fusion 360.
 
-| Part | File | Notes |
-|---|---|---|
-| Base casing (PRT-01) | `base_casing.stl` | Print with the open side up. Supports only if the hinge needs them. |
-| Panel stand (PRT-03) | `panel_stand.stl` | Print flat. |
-| Roof bracket | `roof_bracket.stl` | Print on its side for strength across the slope. |
+## Files
 
-Suggested settings: 0.2 mm layers, 3 walls, 20% infill. Use PETG or ASA for long-term outdoor use, since PLA softens in Texas summer heat.
+| File | What it is |
+|---|---|
+| `Solarpanel System Enclosure.f3z` | Fusion 360 archive (editable source, includes linked parts) |
+| `Solarpanel Enclosure_.step` | Full assembly; opens in any CAD program |
+| `Solarpanel Enclosure_.stl` | Full assembly mesh (reference) |
+| `Solarpanel Enclosure_.3mf` | Full assembly for slicers |
+| `Solarpanel Enclosure Drawings.pdf` | Dimensioned drawing, sheet 1 |
+| `Solarpanel Enclosure Drawings2.pdf` | Drawing, sheet 2 |
 
-### Assembly
+The assembly includes Adafruit's models of the solar panel (5366) and the
+Mini Pan-Tilt Kit (1967) to check fit. Those parts are bought, not printed.
 
-1. Wire the electronics on a breadboard using the schematic and test the firmware before final assembly.
-2. Move the circuit to perfboard so the servo motion doesn't shake connections loose.
-3. Mount the Feather, bq24074, INA219, DS3231, TPS22917, and LiPo inside the base casing.
-4. Mount the pan-tilt kit on top of the base casing, routing the servo wires through to the electronics bay.
-5. Snap the panel stand onto the pan-tilt head and attach the solar panel, centered on the tilt axis so it's balanced.
-6. Run the panel cable down to the INA219 through the screw-terminal adapters.
-7. Close the hinged door and screw the base casing onto the roof bracket, angled to match the roof pitch.
-8. Follow the calibration steps below to set the flat position and servo directions.
+## Printed parts
+
+| Part | Description |
+|---|---|
+| Base Casing (PRT-01) | 142 × 118 mm housing for the electronics, with a hinged access door |
+| Panel Stand (PRT-03) | Snaps onto the pan-tilt head and holds the panel centered on the tilt axis |
+
+To print, open the `.f3z` or `.step` in Fusion and export each printed body as
+its own STL (right-click the body → Save As Mesh). Don't print the full-assembly
+STL; it includes the panel and servos.
+
+## Print settings
+
+- 0.2 mm layers, 3 walls, 20% infill
+- Base casing: print with the open side up; add supports only if the hinge needs them
+- Panel stand: print flat
+- PLA works for testing. Use PETG or ASA outdoors, since PLA softens in summer heat.
