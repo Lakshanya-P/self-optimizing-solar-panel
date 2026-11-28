@@ -29,9 +29,9 @@ Full spreadsheet with arrival times: `Solar_Tracker_BOM.xlsx`
 
 | # | Part | Role | Qty | Unit | Total | Seller |
 |---|---|---|---|---|---|---|
-| 14 | Electrolytic Capacitor 470–1000 µF, ≥10V | Servo voltage stabilizer | 1 | $1.00 | $1.00 | School lab / DigiKey |
-| 15 | 10kΩ Resistor | Pull-down on TPS22917 ON pin | 1 | $0.10 | $0.10 | School lab |
-| 16 | Half-size Breadboard + Jumper Wires | Prototyping (perfboard for final) | 1 | $8.00 | $8.00 | School lab / Amazon |
+| 14 | [Electrolytic Capacitor 470 µF, 10V](https://www.digikey.com/en/products/detail/rubycon/10YXJ470M6-3X11/3134010) | Servo voltage stabilizer | 1 | $1.00 | $1.00 | DigiKey |
+| 15 | [10kΩ Resistor (pack of 25)](https://www.adafruit.com/product/2784) | Optional backup pull-down on load switch ON pin | 1 | $0.75 | $0.75 | Adafruit |
+| 16 | [Half-size Breadboard + Jumper Wires](https://www.amazon.com/dp/B0BMFXPSVG) | Prototyping (perfboard for final) | 1 | $8.00 | $8.00 | Amazon |
 | 17 | 3D-Printed Enclosure + Panel Stand (PLA), Screws | Housing + panel mount | 1 | $5.00 | $5.00 | School 3D printer / hardware store |
 
 ## Totals
@@ -39,7 +39,7 @@ Full spreadsheet with arrival times: `Solar_Tracker_BOM.xlsx`
 | | |
 |---|---|
 | Parts | $136.34 |
-| Shipping (Adafruit $10.00, DigiKey $6.99, Pololu $5.00) | $20.99 |
+| Shipping (Adafruit $10.00, DigiKey $6.99, Pololu ~$5.00 est.) | $21.99 |
 | **Grand total** | **$158.33** |
 | Per person (team of 2) | $79.17 |
 
