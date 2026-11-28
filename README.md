@@ -5,7 +5,7 @@ An ESP32-S3 Feather calculates where the sun is from the date, time, and locatio
 checks whether there's enough light to be worth moving, and aims a small solar
 panel with a pan-tilt mechanism. Between moves it deep-sleeps to save power.
 
-> Status: design phase. Firmware is being written module by module from the pseudocode.
+> Status: design phase. Firmware is complete and passes logic tests; hardware build is next.
 
 ## Why
 
@@ -15,7 +15,7 @@ use more energy moving than they gain. This project aims to fix both problems fo
 
 ## How it works
 
-Every 10–15 minutes the board wakes up and:
+Every 15 minutes during the day (hourly at night) the board wakes up and:
 
 1. Checks that its clock is accurate (`CheckTime`)
 2. Calculates the sun's height and direction (`FindSun`)
@@ -26,7 +26,7 @@ Every 10–15 minutes the board wakes up and:
 7. Powers the servos, moves, powers them off (`MovePanel`)
 8. Saves its state and goes back to deep sleep (`GoToSleep`)
 
-See [`docs/pseudocode.md`](docs/pseudocode.md) and the flowchart in [`docs/`](docs/).
+See [`docs/pseudocode.md`](docs/pseudocode.md) for the full logic.
 
 ## Repo layout
 
@@ -34,8 +34,8 @@ See [`docs/pseudocode.md`](docs/pseudocode.md) and the flowchart in [`docs/`](do
 |---|---|
 | `firmware/` | CircuitPython code that runs on the Feather |
 | `cad/` | Fusion 360, STEP, and STL files for the enclosure and mounts |
-| `schematic/` | Wiring schematic and pin assignments |
-| `docs/` | BOM, pseudocode, design decisions, flowchart, images |
+| `schematic/` | Wiring schematic (Multisim + PDF) and pin assignments |
+| `docs/` | BOM, pseudocode, design decisions |
 | `tests/` | Logic tests that run on a PC with fake sensor data |
 
 ## Hardware
@@ -49,44 +49,55 @@ Full list with links and prices: [`docs/BOM.md`](docs/BOM.md)
 - Adafruit Mini Pan-Tilt Kit (2 micro servos)
 - INA219 current sensor (measures panel power, used as the light sensor)
 - TPS22917 load switch (cuts servo power during sleep)
-- DS3231 RTC *(or WiFi time sync, see `config.py`)*
+- DS3231 RTC, corrected daily by WiFi time sync
 
 ## Build instructions
 
-_Coming soon:_ wiring, printing, assembly, and flashing steps.
+### Wiring
+
+Full schematic: [`schematic/finalschematic.pdf`](schematic/finalschematic.pdf).
+Pin assignments: [`schematic/README.md`](schematic/README.md).
+
+- **Power:** Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN. The LiPo plugs into BATT. LOAD_OUT powers the Feather's BAT pin and the TPS22917.
+- **Servos:** The TPS22917 OUT powers both servos, with a 470µF capacitor across the servo power line. D9 switches it on; a 10kΩ pull-down keeps it off during sleep and boot. Pan signal on D5, tilt on D6.
+- **Sensors:** The INA219 and DS3231 share the I2C bus (SDA/SCL, STEMMA QT) and run from the Feather's 3V pin.
+- **Ground:** Everything shares one common ground.
+
+Prototype on a breadboard, then move to perfboard so connections don't shake loose when the servos move.
+
+### Printing and assembly
+
+_Coming soon:_ print settings and assembly steps.
 
 ### Flashing the firmware
 
 1. Install CircuitPython on the Feather ([guide](https://learn.adafruit.com/adafruit-esp32-s3-feather))
-2. Copy the needed libraries from the Adafruit bundle into `CIRCUITPY/lib`:
-   `adafruit_motor`, `adafruit_ina219`, `adafruit_ds3231`, `adafruit_register`
+2. Download the [Adafruit CircuitPython library bundle](https://circuitpython.org/libraries)
+   and copy these into `CIRCUITPY/lib`:
+   `adafruit_motor`, `adafruit_ina219`, `adafruit_ds3231`, `adafruit_register`, `adafruit_ntp`
 3. Copy everything in `firmware/` to the root of the `CIRCUITPY` drive
-4. Edit `config.py` with your latitude, longitude, and roof pitch
+4. Create `settings.toml` on the `CIRCUITPY` drive with your WiFi:
+   ```
+   CIRCUITPY_WIFI_SSID = "your network"
+   CIRCUITPY_WIFI_PASSWORD = "your password"
+   ```
+5. Edit `config.py` with your latitude, longitude, roof pitch, and roof direction
+
+### Calibrating
+
+1. Watch the serial output in VS Code or Mu. Each wake prints the sun's position,
+   panel power, and the servo angles.
+2. If the panel turns or tilts the wrong way, flip `PAN_DIRECTION` or `TILT_DIRECTION` to `-1`.
+3. Set `PAN_CENTER` and `TILT_FLAT` so the panel lies flat facing down the roof.
+4. Log panel power in full sun and in shade, then set `STOP_LEVEL_W` and `START_LEVEL_W` between them.
 
 ## Configuration
 
 All settings live in `firmware/config.py`: location, roof pitch, sleep interval,
-cloud thresholds, servo limits, and pin assignments.
+time source, cloud thresholds, backtracking spacing, servo limits, and pins.
 
-# Schematic
+## Testing
 
-- `schematic.png`: wiring diagram
-- `.ms14`: Multisim source file
+The logic runs on a PC too. From the repo folder:
 
-Adafruit boards aren't in Multisim's library, so each board is a hierarchical block labeled with its real pin names.
-
-## Pin assignments
-
-| Feather pin | Connects to |
-|---|---|
-| D5 | Pan servo signal |
-| D6 | Tilt servo signal |
-| D9 | TPS22917 ON (10kΩ pull-down to GND) |
-| SDA / SCL | INA219 and DS3231 (shared I2C bus) |
-| 3V | INA219 VCC, DS3231 VIN |
-| BAT | bq24074 LOAD_OUT |
-| GND | Common ground |
-
-## Power path
-
-Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN → LOAD_OUT → Feather and TPS22917 → servos (470µF capacitor on the switched servo line)
+    python -m unittest discover tests
