@@ -1,6 +1,6 @@
 # Schematic
 
-- `schematic.png`: wiring diagram
+- `general_diagram.png`: wiring diagram
 - `.ms14`: Multisim source file
 
 Adafruit boards aren't in Multisim's library, so each board is a hierarchical block labeled with its real pin names.
