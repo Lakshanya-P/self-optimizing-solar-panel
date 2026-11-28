@@ -11,7 +11,7 @@ Adafruit boards aren't in Multisim's library, so each board is a hierarchical bl
 |---|---|
 | D5 | Pan servo signal |
 | D6 | Tilt servo signal |
-| D9 | TPS22917 ON (10kΩ pull-down to GND) |
+| D9 | Pololu switch ON (optional 10kΩ pull-down to GND) |
 | SDA / SCL | INA219 and DS3231 (shared I2C bus) |
 | 3V | INA219 VCC, DS3231 VIN |
 | BAT | bq24074 LOAD_OUT |
@@ -19,4 +19,4 @@ Adafruit boards aren't in Multisim's library, so each board is a hierarchical bl
 
 ## Power path
 
-Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN → LOAD_OUT → Feather and TPS22917 → servos (470µF capacitor on the switched servo line)
+Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN → LOAD_OUT → Feather and Pololu load switch → servos (470µF capacitor on the switched servo line)
