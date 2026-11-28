@@ -24,3 +24,4 @@ Why the project is built the way it is, and what's original vs. borrowed.
 | Tracking axes | Single vs. dual | Dual | Matches the pan-tilt kit; points straight at the sun |
 | Pan range | 180° vs. 360° | 180° + tilt flip | Kit servos only pan 180°; tilting the other way covers the rest |
 | Electronics door | Sliding vs. hinged | Hinged | Easier access, less binding after printing |
+| Roof mounting | Angled bracket vs. flush mount + software | Flush mount | aim_at_sun converts sun position into the roof's frame, so one design works on any roof pitch |
