@@ -41,7 +41,7 @@ TILT_MIN, TILT_MAX = 0, 150
 # TODO: match these to your final schematic
 PAN_SERVO_PIN = "D5"
 TILT_SERVO_PIN = "D6"
-SERVO_POWER_PIN = "D9"  # TPS22917 enable
+SERVO_POWER_PIN = "D9"  # Pololu load switch ON pin
 
 # ---------- Servos ----------
 SERVO_MIN_PULSE = 500
