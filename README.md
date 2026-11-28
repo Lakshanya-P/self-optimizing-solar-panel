@@ -7,11 +7,16 @@ panel with a pan-tilt mechanism. Between moves it deep-sleeps to save power.
 
 > Status: design phase. Firmware is complete and passes logic tests; hardware build is next.
 
+![Wiring schematic](schematic/general_diagram.png)
+
 ## Why
 
 Sun-tracking panels collect more energy than fixed ones, but commercial trackers are
 expensive, heavy, and built for ground-mounted solar farms. Small trackers also often
 use more energy moving than they gain. This project aims to fix both problems for homes.
+
+According to the [power budget](docs/power-budget.md), tracking gains about 2.6 Wh/day
+in North Texas while the whole system uses about 0.12 Wh/day.
 
 ## How it works
 
@@ -32,28 +37,28 @@ See [`docs/pseudocode.md`](docs/pseudocode.md) for the full logic.
 
 | Folder | What's in it |
 |---|---|
-| `firmware/` | CircuitPython code that runs on the Feather |
-| `cad/` | Fusion 360, STEP, and STL files for the enclosure and mounts |
-| `schematic/` | Wiring schematic (Multisim + PDF) and pin assignments |
-| `docs/` | BOM, pseudocode, design decisions |
-| `tests/` | Logic tests that run on a PC with fake sensor data |
+| [`firmware/`](firmware/) | CircuitPython code that runs on the Feather |
+| [`cad/`](cad/) | Fusion 360 archive, STEP, STL, 3MF, and dimensioned drawings of the enclosure |
+| [`schematic/`](schematic/) | Multisim schematic (`.ms14`), PDF, image, and pin assignments |
+| [`docs/`](docs/) | BOM (markdown + spreadsheet), power budget, pseudocode, design decisions |
+| [`tests/`](tests/) | Logic tests that run on a PC with fake sensor data |
 
 ## Hardware
 
-Full list with links and prices: [`docs/BOM.md`](docs/BOM.md)
+Full list with links and prices: [`docs/BOM.md`](docs/BOM.md). Total: **$158.19** including shipping.
 
 - Adafruit ESP32-S3 Feather (CircuitPython)
 - Adafruit bq24074 USB/DC/Solar LiPo charger
 - Voltaic 6V 2W ETFE solar panel
 - 3.7V 2000 mAh LiPo
-- Adafruit Mini Pan-Tilt Kit (2 micro servos)
+- Adafruit Mini Pan-Tilt Kit (2 SG90 micro servos)
 - INA219 current sensor (measures panel power, used as the light sensor)
 - TPS22917 load switch (cuts servo power during sleep)
 - DS3231 RTC, corrected daily by WiFi time sync
 
 ## Build instructions
 
-### Wiring
+### 1. Wiring
 
 Full schematic: [`schematic/finalschematic.pdf`](schematic/finalschematic.pdf).
 Pin assignments: [`schematic/README.md`](schematic/README.md).
@@ -65,11 +70,25 @@ Pin assignments: [`schematic/README.md`](schematic/README.md).
 
 Prototype on a breadboard, then move to perfboard so connections don't shake loose when the servos move.
 
-### Printing and assembly
+### 2. Printing
 
-_Coming soon:_ print settings and assembly steps.
+The enclosure (Prototype 2.5) has two printed parts: the **Base Casing (PRT-01)**, which
+holds the electronics behind a hinged door, and the **Panel Stand (PRT-03)**, which
+snaps onto the pan-tilt head. Dimensions are in the
+[drawings](cad/Solarpanel%20Enclosure%20Drawings.pdf). Print details: [`cad/README.md`](cad/README.md).
 
-### Flashing the firmware
+### 3. Assembly
+
+1. Wire the electronics on a breadboard using the schematic and test the firmware before final assembly.
+2. Move the circuit to perfboard so servo motion doesn't shake connections loose.
+3. Mount the Feather, bq24074, INA219, DS3231, TPS22917, and LiPo inside the base casing.
+4. Mount the pan-tilt kit on top of the base casing, routing the servo wires into the electronics bay.
+5. Snap the panel stand onto the pan-tilt head and attach the solar panel, centered on the tilt axis so it's balanced.
+6. Run the panel cable down to the INA219 through the screw-terminal adapters.
+7. Close the hinged door.
+8. Follow the calibration steps below to set the flat position and servo directions.
+
+### 4. Flashing the firmware
 
 1. Install CircuitPython on the Feather ([guide](https://learn.adafruit.com/adafruit-esp32-s3-feather))
 2. Download the [Adafruit CircuitPython library bundle](https://circuitpython.org/libraries)
@@ -83,7 +102,7 @@ _Coming soon:_ print settings and assembly steps.
    ```
 5. Edit `config.py` with your latitude, longitude, roof pitch, and roof direction
 
-### Calibrating
+### 5. Calibrating
 
 1. Watch the serial output in VS Code or Mu. Each wake prints the sun's position,
    panel power, and the servo angles.
