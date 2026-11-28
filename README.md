@@ -64,8 +64,8 @@ Full list with links and prices: [`docs/BOM.md`](docs/BOM.md). Total: **$158.33*
 Full schematic: [`schematic/finalschematic.pdf`](schematic/finalschematic.pdf).
 Pin assignments: [`schematic/README.md`](schematic/README.md).
 
-- **Power:** Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN. The LiPo plugs into BATT. LOAD_OUT powers the Feather's BAT pin and the TPS22917.
-- **Servos:** The Pololu switch's VOUT powers both servos, with a 470µF capacitor across the servo power line. D9 switches it on; a 10kΩ pull-down keeps it off during sleep and boot. Pan signal on D5, tilt on D6. Leave its slide switch in OFF so D9 controls it.
+- **Power:** Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN. The LiPo plugs into BATT. LOAD_OUT powers the Feather's BAT pin and the Pololu load switch.
+- **Servos:** The Pololu switch's VOUT powers both servos, with a 470µF capacitor across the servo power line. D9 switches it on; the switch stays off when ON is unconnected, and an optional 10kΩ pull-down keeps it off during sleep and boot. Pan signal on D5, tilt on D6. Leave its slide switch in OFF so D9 controls it.
 - **Sensors:** The INA219 and DS3231 share the I2C bus (SDA/SCL, STEMMA QT) and run from the Feather's 3V pin.
 - **Ground:** Everything shares one common ground.
 
@@ -101,23 +101,4 @@ snaps onto the pan-tilt head. Dimensions are in the
    CIRCUITPY_WIFI_SSID = "your network"
    CIRCUITPY_WIFI_PASSWORD = "your password"
    ```
-5. Edit `config.py` with your latitude, longitude, roof pitch, and roof direction
-
-### 5. Calibrating
-
-1. Watch the serial output in VS Code or Mu. Each wake prints the sun's position,
-   panel power, and the servo angles.
-2. If the panel turns or tilts the wrong way, flip `PAN_DIRECTION` or `TILT_DIRECTION` to `-1`.
-3. Set `PAN_CENTER` and `TILT_FLAT` so the panel lies flat facing down the roof.
-4. Log panel power in full sun and in shade, then set `STOP_LEVEL_W` and `START_LEVEL_W` between them.
-
-## Configuration
-
-All settings live in `firmware/config.py`: location, roof pitch, sleep interval,
-time source, cloud thresholds, backtracking spacing, servo limits, and pins.
-
-## Testing
-
-The logic runs on a PC too. From the repo folder:
-
-    python -m unittest discover tests
+5. Edit `config.py` with your latitude,
