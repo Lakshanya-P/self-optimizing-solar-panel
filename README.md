@@ -46,7 +46,7 @@ See [`docs/pseudocode.md`](docs/pseudocode.md) for the full logic.
 
 ## Hardware
 
-Full list with links and prices: [`docs/BOM.md`](docs/BOM.md). Total: **$158.19** including shipping.
+Full list with links and prices: [`docs/BOM.md`](docs/BOM.md). Total: **$158.33** including shipping.
 
 - Adafruit ESP32-S3 Feather (CircuitPython)
 - Adafruit bq24074 USB/DC/Solar LiPo charger
@@ -54,7 +54,7 @@ Full list with links and prices: [`docs/BOM.md`](docs/BOM.md). Total: **$158.19*
 - 3.7V 2000 mAh LiPo
 - Adafruit Mini Pan-Tilt Kit (2 SG90 micro servos)
 - INA219 current sensor (measures panel power, used as the light sensor)
-- TPS22917 load switch (cuts servo power during sleep)
+- Pololu MOSFET load switch (cuts servo power during sleep)
 - DS3231 RTC, corrected daily by WiFi time sync
 
 ## Build instructions
@@ -65,7 +65,7 @@ Full schematic: [`schematic/finalschematic.pdf`](schematic/finalschematic.pdf).
 Pin assignments: [`schematic/README.md`](schematic/README.md).
 
 - **Power:** Solar panel → INA219 (VIN+ → VIN−) → bq24074 SOLAR_IN. The LiPo plugs into BATT. LOAD_OUT powers the Feather's BAT pin and the TPS22917.
-- **Servos:** The TPS22917 OUT powers both servos, with a 470µF capacitor across the servo power line. D9 switches it on; a 10kΩ pull-down keeps it off during sleep and boot. Pan signal on D5, tilt on D6.
+- **Servos:** The Pololu switch's VOUT powers both servos, with a 470µF capacitor across the servo power line. D9 switches it on; a 10kΩ pull-down keeps it off during sleep and boot. Pan signal on D5, tilt on D6. Leave its slide switch in OFF so D9 controls it.
 - **Sensors:** The INA219 and DS3231 share the I2C bus (SDA/SCL, STEMMA QT) and run from the Feather's 3V pin.
 - **Ground:** Everything shares one common ground.
 
@@ -82,7 +82,7 @@ snaps onto the pan-tilt head. Dimensions are in the
 
 1. Wire the electronics on a breadboard using the schematic and test the firmware before final assembly.
 2. Move the circuit to perfboard so servo motion doesn't shake connections loose.
-3. Mount the Feather, bq24074, INA219, DS3231, TPS22917, and LiPo inside the base casing.
+3. Mount the Feather, bq24074, INA219, DS3231, Pololu load switch, and LiPo inside the base casing.
 4. Mount the pan-tilt kit on top of the base casing, routing the servo wires into the electronics bay.
 5. Snap the panel stand onto the pan-tilt head and attach the solar panel, centered on the tilt axis so it's balanced.
 6. Run the panel cable down to the INA219 through the screw-terminal adapters.
