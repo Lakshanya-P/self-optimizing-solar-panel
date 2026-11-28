@@ -1,5 +1,5 @@
 # motion.py: FUNCTION MovePanel
-# Servos only get power (through the TPS22917 load switch) while moving.
+# Servos only get power (through the Pololu load switch) while moving.
 
 import time
 import board
