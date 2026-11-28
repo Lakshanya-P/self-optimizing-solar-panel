@@ -1,0 +1,24 @@
+#,Component,Role,Qty,Unit Price (USD),Line Total (USD),Seller,Link,Notes
+1,Adafruit ESP32-S3 Feather (4MB Flash / 2MB PSRAM),Microcontroller / brain,1,17.50,17.50,DigiKey (Adafruit out of stock),https://www.digikey.com/en/products?mpart=5477&v=1528,OUT OF STOCK at Adafruit as of 11/3. Adafruit links to DigiKey; DigiKey price may differ slightly.
+2,Adafruit bq24074 Universal USB/DC/Solar Charger,Power manager,1,14.95,14.95,Adafruit,https://www.adafruit.com/product/4755,
+3,INA219 High Side DC Current Sensor (STEMMA QT),Panel power / light sensor,1,9.95,9.95,Adafruit,https://www.adafruit.com/product/904,Put in power-down mode before deep sleep (~1 mA idle).
+4,"Pololu Mini MOSFET Slide Switch with Reverse Voltage Protection, LV (#2810)",Servo power switch (high-side load switch),1,4.49,4.49,Pololu,https://www.pololu.com/product/2810,"Replaces sold-out TPS22917. ON pin: >1 V = on, low/unconnected = off. Leave the slide switch in OFF so D9 controls it. Stock is rationed: order early."
+5,Adafruit DS3231 Precision RTC – STEMMA QT,Real time clock / time source,1,13.95,13.95,Adafruit,https://www.adafruit.com/product/5188,Keeps time through sleep and power loss; WiFi corrects it daily. Needs the CR1220 (#6).
+6,CR1220 3V Coin Cell,RTC backup battery,1,0.95,0.95,Adafruit,https://www.adafruit.com/product/380,Not included with the RTC.
+7,STEMMA QT / Qwiic JST-SH Cable – 100mm,I2C connections,2,0.95,1.90,Adafruit,https://www.adafruit.com/product/4210,Feather → INA219 → DS3231 daisy chain.
+8,Voltaic 6V 2W ETFE Solar Panel (P126),Power source + light sensing,1,20.95,20.95,Adafruit,https://www.adafruit.com/product/5366,
+9,3.5/1.1mm to 5.5/2.1mm DC Jack Adapter,Panel → system connector,1,1.50,1.50,Adafruit,https://www.adafruit.com/product/4287,
+10,Female DC Adapter – 2.1mm Jack to Screw Terminal,INA219 splice (panel side),1,2.00,2.00,Adafruit,https://www.adafruit.com/product/368,
+11,Male DC Adapter – 2.1mm Plug to Screw Terminal,INA219 splice (charger side),1,2.00,2.00,Adafruit,https://www.adafruit.com/product/369,
+12,Lithium Ion Polymer Battery 3.7V 2000mAh,Energy storage,1,12.50,12.50,Adafruit,https://www.adafruit.com/product/2011,JST-PH connector plugs into charger BATT port.
+13,Mini Pan-Tilt Kit – Assembled with Micro Servos,Dual-axis motion (pan + tilt),1,18.95,18.95,Adafruit,https://www.adafruit.com/product/1967,"Includes 2 SG90/SG92 servos. ~180° pan, ~150° tilt."
+14,"Electrolytic Capacitor 470–1000 µF, ≥10V",Servo voltage stabilizer,1,1.00,1.00,DigiKey,https://www.digikey.com/en/products/detail/rubycon/10YXJ470M6-3X11/3134010,470 µF 10 V radial. Price approximate; confirm on DigiKey. Mind polarity (stripe = negative).
+15,10kΩ Resistor,Optional backup pull-down on load switch ON pin,1,0.75,0.75,Adafruit (pack of 25),https://www.adafruit.com/product/2784,Pololu switch already stays off when ON is unconnected; this is extra insurance. Out of stock at Adafruit as of 11/28; school lab has these.
+16,Half-size Breadboard + Jumper Wires,Prototyping,1,8.00,8.00,Amazon,https://www.amazon.com/dp/B0BMFXPSVG,Move to perfboard for final build.
+17,3D-Printed Enclosure + Panel Stand (PLA) and Mounting Screws,Electronics housing + panel mount on pan-tilt head,1,5.00,5.00,School 3D printer / hardware store,Printed on school 3D printer (already owned); screws from school lab,Two-part print: snap-on panel stand + base casing with hinged door. Mount panel centered on the tilt axis so it's balanced.
+,Parts Subtotal,,,,136.34,,,
+,Adafruit – USPS Ground Advantage,,,,10.00,,,Exact cost shown at checkout.
+,DigiKey – Ground,,,,6.99,,,ESP32-S3 Feather + capacitor in one order.
+,Pololu – Ground (estimate),,,,5.00,,,Estimate; exact cost shown at checkout. Rationed items do not get free shipping.
+,Shipping Subtotal,,,,21.99,,,
+,GRAND TOTAL,,,,158.33,,,
