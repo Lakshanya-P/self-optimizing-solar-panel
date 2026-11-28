@@ -8,7 +8,7 @@ Why the project is built the way it is, and what's original vs. borrowed.
 - Backtracking at low sun so panels don't shade their neighbors
 - Power-saving cycle: deep sleep between moves, servos fully unpowered by a load switch
 - Two-part 3D-printed enclosure (snap-on panel stand + base casing) with a hinged electronics door
-- TODO: roof bracket
+- Pitched-roof mounting: the base sits flush on the roof and the software compensates for roof pitch and direction, so no angled bracket is needed
 
 ## What I used from others
 - Adafruit Mini Pan-Tilt Kit (motion)
