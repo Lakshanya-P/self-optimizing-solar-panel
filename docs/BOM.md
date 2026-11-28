@@ -9,7 +9,7 @@ Full spreadsheet with arrival times: `Solar_Tracker_BOM.xlsx`
 | 1 | [Adafruit ESP32-S3 Feather (4MB Flash / 2MB PSRAM)](https://www.digikey.com/en/products?mpart=5477&v=1528) | Microcontroller | 1 | $17.50 | $17.50 | DigiKey (Adafruit out of stock) |
 | 2 | [Adafruit bq24074 USB/DC/Solar Charger](https://www.adafruit.com/product/4755) | Power manager | 1 | $14.95 | $14.95 | Adafruit |
 | 3 | [INA219 High Side DC Current Sensor](https://www.adafruit.com/product/904) | Panel power / light sensor | 1 | $9.95 | $9.95 | Adafruit |
-| 4 | [TPS22917 Load Switch Breakout](https://www.tindie.com/stores/oakdevtech/) | Servo power switch | 1 | $6.00 | $6.00 | Tindie (Oak Dev Tech) |
+| 4 | [Pololu Mini MOSFET Slide Switch, LV](https://www.pololu.com/product/2810) | Servo power switch | 1 | $4.49 | $4.49 | Pololu |
 | 5 | [DS3231 Precision RTC – STEMMA QT](https://www.adafruit.com/product/5188) | Real-time clock | 1 | $13.95 | $13.95 | Adafruit |
 | 6 | [CR1220 3V Coin Cell](https://www.adafruit.com/product/380) | RTC backup battery | 1 | $0.95 | $0.95 | Adafruit |
 | 7 | [STEMMA QT Cable – 100mm](https://www.adafruit.com/product/4210) | I2C connections | 2 | $0.95 | $1.90 | Adafruit |
@@ -38,9 +38,9 @@ Full spreadsheet with arrival times: `Solar_Tracker_BOM.xlsx`
 
 | | |
 |---|---|
-| Parts | $137.20 |
-| Shipping (Adafruit $10.00, DigiKey $6.99, Tindie $4.00) | $20.99 |
-| **Grand total** | **$158.19** |
-| Per person (team of 2) | $79.10 |
+| Parts | $136.34 |
+| Shipping (Adafruit $10.00, DigiKey $6.99, Pololu $5.00) | $20.99 |
+| **Grand total** | **$158.33** |
+| Per person (team of 2) | $79.17 |
 
-**Longest wait:** 15 business days (TPS22917 from Tindie). Order it first.
+**Order first:** the Pololu switch, since its stock is rationed.
