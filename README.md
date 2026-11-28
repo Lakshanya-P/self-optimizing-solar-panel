@@ -8,6 +8,7 @@ panel with a pan-tilt mechanism. Between moves it deep-sleeps to save power.
 > Status: design phase. Firmware is complete and passes logic tests; hardware build is next.
 
 ![Wiring schematic](schematic/general_diagram.png)
+![CAD Enclosure](cad/cad_image.png)
 
 ## Why
 
